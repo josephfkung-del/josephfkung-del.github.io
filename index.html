@@ -30,7 +30,9 @@ img { max-width: 100%; height: auto; display: block; }
 
 .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
 
-header.top { padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
+header.top { padding: 72px 0 40px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr 168px; column-gap: 40px; align-items: start; }
+header.top > * { grid-column: 1; }
+header.top img.me { grid-column: 2; grid-row: 1 / span 4; width: 168px; height: 168px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); margin-top: 8px; }
 .name { font-family: "Lobster", cursive; font-weight: 400; font-size: 64px; line-height: 1.05; margin: 0 0 18px; }
 .lede { font-size: 23px; line-height: 1.5; max-width: 640px; margin: 0 0 16px; }
 .facts { font-family: var(--mono); font-size: 15.5px; color: var(--muted); margin: 0 0 22px; line-height: 1.7; }
@@ -60,6 +62,7 @@ figcaption { font-family: var(--mono); font-size: 15px; font-style: italic; colo
 .todo { border: 1.5px dashed var(--warm); color: var(--warm); background: transparent; padding: 34px 20px; text-align: center; font-family: var(--mono); font-size: 16px; }
 .video { position: relative; aspect-ratio: 16 / 9; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+video.clip { display: block; width: 100%; height: auto; background: #000; }
 
 .docs { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 0; padding: 0; list-style: none; font-size: 17px; }
 .docs a::after { content: " \2197"; font-size: .85em; }
@@ -95,7 +98,8 @@ footer { padding: 36px 0 60px; font-family: var(--mono); font-size: 14px; color:
 @media (max-width: 720px) {
   body { font-size: 18px; }
   .wrap { padding: 0 16px; }
-  header.top { padding: 48px 0 30px; }
+  header.top { padding: 48px 0 30px; display: block; }
+  header.top img.me { width: 112px; height: 112px; margin: 0 0 18px; }
   .name { font-size: 48px; }
   .lede { font-size: 18px; }
   .project h2 { font-size: 26px; }
@@ -110,9 +114,10 @@ footer { padding: 36px 0 60px; font-family: var(--mono); font-size: 14px; color:
 <div class="wrap">
 
 <header class="top">
+  <img class="me" src="img/joseph.jpg" alt="Joseph Kung" width="480" height="480">
   <h1 class="name">Joseph Kung</h1>
   <p class="lede">I study speech as a signal about people: what it says about how someone is thinking, and how a group talks together. I'm an electrical engineering student at UCLA.</p>
-  <p class="facts">B.S. Electrical Engineering, UCLA, March 2027 · M.S. ECE (signal processing), expected June 2028<br>Speech Processing and Auditory Perception Lab, advised by Prof. Abeer Alwan</p>
+  <p class="facts">B.S. Electrical Engineering, UCLA, March 2027<br>Speech Processing and Auditory Perception Lab, advised by Prof. Abeer Alwan</p>
   <ul class="links">
     <!-- Export "Joseph Kung CV" from Google Docs as PDF, name it cv.pdf, and put it next to this file. -->
     <li><a href="cv.pdf">CV (PDF)</a></li>
@@ -269,10 +274,11 @@ footer { padding: 36px 0 60px; font-family: var(--mono); font-size: 14px; color:
   <p class="meta">SystemVerilog, Vivado, Basys 3 (Artix-7), Python fixed-point golden model</p>
 
   <figure>
-    <!-- BOARD CLIP: film 15 seconds of the display reacting to your voice or music, upload it to YouTube as Unlisted,
-         and replace the div.todo below the same way as the demo video above. A photo works too:
-         <div class="frame"><img src="img/fpga.jpg" alt="Basys 3 board drawing a live spectrum on a VGA monitor"></div> -->
-    <div class="todo">Board clip or photo goes here (about 15 seconds)</div>
+    <div class="frame"><video class="clip" controls playsinline preload="none" poster="img/fpga-demo-poster.jpg" width="1280" height="720">
+      <source src="video/fpga-demo.mp4" type="video/mp4">
+      Your browser can't play this video. <a href="video/fpga-demo.mp4">Download it</a>.
+    </video></div>
+    <figcaption>The board reading a MAX9814 microphone on the breadboard and drawing the spectrum live on a small VGA monitor (turned on its side). The 7-segment display shows the peak frequency in Hz. 27 seconds, with sound.</figcaption>
   </figure>
 
   <dl class="story">
