@@ -116,7 +116,7 @@ footer { padding: 36px 0 60px; font-family: var(--mono); font-size: 14px; color:
 <header class="top">
   <img class="me" src="img/joseph.jpg" alt="Joseph Kung" width="480" height="480">
   <h1 class="name">Joseph Kung</h1>
-  <p class="lede">I study speech as a signal about people: what it says about how someone is thinking, and how a group talks together. I'm an electrical engineering student at UCLA.</p>
+  <p class="lede">I'm an electrical engineering student at UCLA. I build tools that read human signals, like speech, and turn them into something people can understand.</p>
   <p class="facts">B.S. Electrical Engineering, UCLA, March 2027<br>Speech Processing and Auditory Perception Lab, advised by Prof. Abeer Alwan</p>
   <ul class="links">
     <!-- Export "Joseph Kung CV" from Google Docs as PDF, name it cv.pdf, and put it next to this file. -->
@@ -150,17 +150,17 @@ footer { padding: 36px 0 60px; font-family: var(--mono); font-size: 14px; color:
   </figure>
 
   <dl class="story">
-    <dt>The question</dt>
-    <dd>Speech models that screen for dementia compare you with other people, and they break when the speaker, language or microphone changes. My own research ran into that wall. What if a tool compared you only with yourself?</dd>
+    <dt>What I built and why</dt>
+    <dd>A one-minute daily check-in. It records a spoken answer to a rotating question, measures pauses, speaking pace and filler words from the audio, and reports the last week against my own usual range in a plain sentence instead of a risk score. A second part reads speaker diarization from a group conversation and draws who spoke when, who cut in, and where the group went quiet. I built it because the dementia models from my research compare a person with other people, and they break when the speaker, language or microphone changes. Comparing someone only with themselves keeps all of that constant.</dd>
 
-    <dt>What I built</dt>
-    <dd>A one-minute daily check-in. It records a spoken answer to a rotating question, measures pauses, speaking pace and filler words from the audio, and reports the last week against my own usual range in a plain sentence instead of a risk score. A second part reads speaker diarization from a group conversation and draws who spoke when, who cut in, and where the group went quiet.</dd>
-
-    <dt>What went wrong</dt>
+    <dt>Problems</dt>
     <dd>The syllable counter said I spoke about 2.2 syllables a second, but the transcript implied closer to 3.5. I hand-counted 15 seconds of one recording: <span class="n">58</span> syllables, and the tool had found <span class="n">36</span>. The cause was a smoothing step that merged neighboring syllables. I removed it, re-measured every day from the saved audio, and the error on fluent speech dropped from <span class="n">38%</span> to <span class="n">9%</span>. I then checked repeatability with back-to-back takes and sensitivity with deliberately slowed speech.</dd>
 
-    <dt>Result</dt>
+    <dt>Results</dt>
     <dd class="result">Over 20 check-ins it caught a real change in me. My words per minute rose from <span class="n">117</span> to <span class="n">152</span>, an ordinary rate for anyone, so a model built on other people would have seen nothing. Against my own baseline it stood out: pace rose <span class="n">24%</span> while articulation stayed flat. I was pausing less, not talking faster.</dd>
+
+    <dt>What I'd do next</dt>
+    <dd>Test it with more people and over longer periods, and add a warm-up week before the baseline so a practice effect isn't counted as change. I'd also add pitch and voice-quality measures, and check the conversation portrait against two minutes of hand-labeled audio to measure how often the diarizer gets the speaker wrong.</dd>
   </dl>
 
   <figure>
@@ -190,17 +190,17 @@ footer { padding: 36px 0 60px; font-family: var(--mono); font-size: 14px; color:
   <p class="meta">IEEE MIT Undergraduate Research Technology Conference (URTC) 2026 · co-first author with Michelle Pan<br>UCLA SPAPL · frozen XLS-R and W2v-BERT 2.0 encoders, PyTorch</p>
 
   <dl class="story">
-    <dt>The question</dt>
-    <dd>Can a dementia detector trained on three languages work on a fourth it has never heard? And if a model can tell which corpus a recording came from, does that help it pick the right expert?</dd>
+    <dt>What I built and why</dt>
+    <dd>A leave-one-corpus-out benchmark on <span class="n">668</span> participants in English, Mandarin, Greek and Spanish. Each held-out language is scored by a pooled classifier, one expert per source corpus, and three ways of routing between the experts, across 2 encoders, 4 targets and 5 seeds, with paired bootstrap tests. I wanted to know whether a detector trained on three languages could work on a fourth it had never heard, and whether knowing which corpus a recording came from would help pick the right expert.</dd>
 
-    <dt>What I built</dt>
-    <dd>A leave-one-corpus-out benchmark on <span class="n">668</span> participants in English, Mandarin, Greek and Spanish. Each held-out language is scored by a pooled classifier, one expert per source corpus, and three ways of routing between the experts, across 2 encoders, 4 targets and 5 seeds, with paired bootstrap tests.</dd>
-
-    <dt>What went wrong</dt>
+    <dt>Problems</dt>
     <dd>Early models scored about <span class="n">99%</span> within a corpus and near chance across corpora. Instead of reporting the high number, I treated it as a sign the models were learning recording conditions, rebuilt participant-disjoint splits after auditing duplicate audio and speaker leakage, and tightened the evaluation.</dd>
 
-    <dt>Result</dt>
+    <dt>Results</dt>
     <dd class="result">The encoders identify the source corpus <span class="n">98%</span> of the time, yet routing by that identity picked the best expert in only <span class="n">30%</span> of cases, close to the <span class="n">33%</span> of guessing. The experts themselves were useful: on Greek, the best one reached <span class="n">0.671</span> AUROC against <span class="n">0.441</span> for pooled training. The bottleneck is choosing the expert, not the expertise.</dd>
+
+    <dt>What I'd do next</dt>
+    <dd>Teach the router which expert transfers using only the training languages: hold each one out in turn as a stand-in target, and learn from how well the other experts did on it. I'd also add datasets with several corpora per language, so the effect of language can be separated from the effect of recording conditions.</dd>
   </dl>
 
   <figure>
@@ -282,17 +282,17 @@ footer { padding: 36px 0 60px; font-family: var(--mono); font-size: 14px; color:
   </figure>
 
   <dl class="story">
-    <dt>The question</dt>
-    <dd>How much of an audio analyzer can run in pure hardware, from the microphone to the screen, with no processor in the loop?</dd>
+    <dt>What I built and why</dt>
+    <dd>A spectrum analyzer on a Basys 3 board: a MAX9814 microphone read by the FPGA's on-chip ADC, a 32-point radix-2 FFT written in SystemVerilog, and a 640 × 480 VGA display redrawn 60 times a second, with the peak frequency on the 7-segment display. I wanted to see how much of an audio analyzer could run in pure hardware, from the microphone to the screen, with no processor in the loop.</dd>
 
-    <dt>What I built</dt>
-    <dd>A spectrum analyzer on a Basys 3 board: a MAX9814 microphone read by the FPGA's on-chip ADC, a 32-point radix-2 FFT written in SystemVerilog, and a 640 × 480 VGA display redrawn 60 times a second, with the peak frequency on the 7-segment display.</dd>
-
-    <dt>What went wrong</dt>
+    <dt>Problems</dt>
     <dd>The first build missed 100 MHz timing by <span class="n">1.3 ns</span>. The magnitude step did a 32-to-1 read, two absolute values, a compare and an add in a single clock cycle. I split it into a 4-stage pipeline and added a stage to the butterfly and the renderer, which gave <span class="n">+0.557 ns</span> of slack with identical output.</dd>
 
-    <dt>Result</dt>
+    <dt>Results</dt>
     <dd class="result">Each transform takes <span class="n">103</span> clock cycles (<span class="n">1.03 µs</span>). The core matches the Python model bit for bit on 19 test vectors, reaches 70 to 75 dB SNR against floating point, and put phone tones from A4 to A7 in the right frequency bins on the board.</dd>
+
+    <dt>What I'd do next</dt>
+    <dd>Interpolate the peak between bins and show the note name, which would turn it into a tuner, and move to a 128- or 256-point FFT in block RAM so neighboring notes land in different bins.</dd>
   </dl>
 
   <figure>
@@ -317,7 +317,7 @@ footer { padding: 36px 0 60px; font-family: var(--mono); font-size: 14px; color:
 
 <section class="next">
   <h2>What I want to work on next</h2>
-  <p>Tools that measure change in one person over time instead of against a population, and that make a conversation visible to the people having it. I want to build them carefully enough to trust, and simply enough that the person they describe can read the result.</p>
+  <p>Next, I want to work on systems that measure change in a person over time and communicate that change reliably to them and clinicians.</p>
 </section>
 
 <footer>Joseph Kung · updated December 2026</footer>
