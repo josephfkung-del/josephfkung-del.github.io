@@ -137,15 +137,49 @@ footer { padding: 36px 0 60px; font-family: var(--mono); font-size: 14px; color:
 
 <nav class="toc" aria-label="Projects">
   <ol>
-    <li><span>01</span><a href="#voice-checkin">Voice Check-in</a></li>
-    <li><span>02</span><a href="#dementia">Cross-lingual dementia detection</a></li>
+    <li><span>01</span><a href="#dementia">Cross-lingual dementia detection</a></li>
+    <li><span>02</span><a href="#voice-checkin">Voice Check-in</a></li>
     <li><span>03</span><a href="#fpga">FPGA audio visualizer</a></li>
   </ol>
 </nav>
 
 <!-- ======================================================= 01 -->
-<section class="project" id="voice-checkin">
+<section class="project" id="dementia">
   <div class="num">01</div>
+  <h2>Does language identification improve zero-shot cross-lingual dementia detection?</h2>
+  <p class="meta">IEEE MIT Undergraduate Research Technology Conference (URTC) 2026 · co-first author with Michelle Pan<br>UCLA SPAPL · frozen XLS-R and W2v-BERT 2.0 encoders, PyTorch</p>
+
+  <dl class="story">
+    <dt>What we built and why</dt>
+    <dd>A leave-one-corpus-out benchmark on <span class="n">668</span> participants in English, Mandarin, Greek and Spanish. Each held-out language is scored by a pooled classifier, one expert per source corpus, and three ways of routing between the experts, across 2 encoders, 4 targets and 5 seeds, with paired bootstrap tests. We wanted to know whether a detector trained on three languages could work on a fourth it had never heard, and whether knowing which corpus a recording came from would help pick the right expert.</dd>
+
+    <dt>Problems</dt>
+    <dd>Early models scored about <span class="n">99%</span> within a corpus and near chance across corpora. Instead of reporting the high number, we treated it as a sign the models were learning recording conditions, rebuilt participant-disjoint splits after auditing duplicate audio and speaker leakage, and tightened the evaluation.</dd>
+
+    <dt>Results</dt>
+    <dd class="result">The encoders identify the source corpus <span class="n">98%</span> of the time, yet routing by that identity picked the best expert in only <span class="n">30%</span> of cases, close to the <span class="n">33%</span> of guessing. The experts themselves were useful: on Greek, the best one reached <span class="n">0.671</span> AUROC against <span class="n">0.441</span> for pooled training. The bottleneck is choosing the expert, not the expertise.</dd>
+
+    <dt>What we'd do next</dt>
+    <dd>Teach the router which expert transfers using only the training languages: hold each one out in turn as a stand-in target, and learn from how well the other experts did on it. We'd also add datasets with several corpora per language, so the effect of language can be separated from the effect of recording conditions.</dd>
+  </dl>
+
+  <figure>
+    <div class="frame">
+      <img src="img/urtc-pooled-vs-best.png" style="width:100%;height:auto;display:block" loading="lazy"
+           alt="AUROC on each held-out language for XLS-R and W2v-BERT 2.0. The best single-source expert beats pooled training on every target, by up to 0.230 on Greek with XLS-R.">
+    </div>
+    <figcaption>AUROC on each unseen language. The best expert, chosen with the answers in hand, beats pooled training on every target, but no router we tested could find it in advance.</figcaption>
+  </figure>
+
+  <ul class="docs">
+    <li><a href="https://docs.google.com/document/d/1xKgUMliuzFU9spktvZM-ivOcz-nZQ-fDARK8sgWJ_XU/edit?usp=sharing">Full documentation</a></li>
+    <li><a href="https://www.seas.ucla.edu/spapl/paper/joseph_urtc_2026.pdf">Paper (PDF)</a></li>
+  </ul>
+</section>
+
+<!-- ======================================================= 02 -->
+<section class="project" id="voice-checkin">
+  <div class="num">02</div>
   <h2>Voice Check-in</h2>
   <p class="meta">October to December 2026 · solo project<br>Python, WebRTC VAD, faster-whisper, pyannote.audio, Streamlit</p>
 
@@ -187,40 +221,6 @@ footer { padding: 36px 0 60px; font-family: var(--mono); font-size: 14px; color:
     <li><a href="https://docs.google.com/document/d/187w0DU6a5OtC87Wl0ERzJnf3O8njUb0UwVVQjC5OAOI/edit?usp=sharing">Full documentation and validation</a></li>
     <!-- When the code is on GitHub, add:
     <li><a href="https://github.com/josephfkung-del/voice-checkin">Code</a></li> -->
-  </ul>
-</section>
-
-<!-- ======================================================= 02 -->
-<section class="project" id="dementia">
-  <div class="num">02</div>
-  <h2>Does language identification improve zero-shot cross-lingual dementia detection?</h2>
-  <p class="meta">IEEE MIT Undergraduate Research Technology Conference (URTC) 2026 · co-first author with Michelle Pan<br>UCLA SPAPL · frozen XLS-R and W2v-BERT 2.0 encoders, PyTorch</p>
-
-  <dl class="story">
-    <dt>What we built and why</dt>
-    <dd>A leave-one-corpus-out benchmark on <span class="n">668</span> participants in English, Mandarin, Greek and Spanish. Each held-out language is scored by a pooled classifier, one expert per source corpus, and three ways of routing between the experts, across 2 encoders, 4 targets and 5 seeds, with paired bootstrap tests. We wanted to know whether a detector trained on three languages could work on a fourth it had never heard, and whether knowing which corpus a recording came from would help pick the right expert.</dd>
-
-    <dt>Problems</dt>
-    <dd>Early models scored about <span class="n">99%</span> within a corpus and near chance across corpora. Instead of reporting the high number, we treated it as a sign the models were learning recording conditions, rebuilt participant-disjoint splits after auditing duplicate audio and speaker leakage, and tightened the evaluation.</dd>
-
-    <dt>Results</dt>
-    <dd class="result">The encoders identify the source corpus <span class="n">98%</span> of the time, yet routing by that identity picked the best expert in only <span class="n">30%</span> of cases, close to the <span class="n">33%</span> of guessing. The experts themselves were useful: on Greek, the best one reached <span class="n">0.671</span> AUROC against <span class="n">0.441</span> for pooled training. The bottleneck is choosing the expert, not the expertise.</dd>
-
-    <dt>What we'd do next</dt>
-    <dd>Teach the router which expert transfers using only the training languages: hold each one out in turn as a stand-in target, and learn from how well the other experts did on it. We'd also add datasets with several corpora per language, so the effect of language can be separated from the effect of recording conditions.</dd>
-  </dl>
-
-  <figure>
-    <div class="frame">
-      <img src="img/urtc-pooled-vs-best.png" style="width:100%;height:auto;display:block" loading="lazy"
-           alt="AUROC on each held-out language for XLS-R and W2v-BERT 2.0. The best single-source expert beats pooled training on every target, by up to 0.230 on Greek with XLS-R.">
-    </div>
-    <figcaption>AUROC on each unseen language. The best expert, chosen with the answers in hand, beats pooled training on every target, but no router we tested could find it in advance.</figcaption>
-  </figure>
-
-  <ul class="docs">
-    <li><a href="https://docs.google.com/document/d/1xKgUMliuzFU9spktvZM-ivOcz-nZQ-fDARK8sgWJ_XU/edit?usp=sharing">Full documentation</a></li>
-    <li><a href="https://www.seas.ucla.edu/spapl/paper/joseph_urtc_2026.pdf">Paper (PDF)</a></li>
   </ul>
 </section>
 
