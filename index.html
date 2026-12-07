@@ -78,6 +78,13 @@ video.clip { display: block; width: 100%; height: auto; background: #000; }
 .chart .gap { stroke: #B9AFA3; stroke-width: 2; }
 .chart .pooled { fill: var(--card); stroke: var(--muted); stroke-width: 1.6; }
 .chart .best { fill: var(--accent); }
+.chart.mlab { font-family: Helvetica, Arial, sans-serif; background: #fff; }
+.chart.mlab .m-title { font-size: 15px; font-weight: bold; fill: #000; }
+.chart.mlab .m-lab { font-size: 13px; fill: #262626; }
+.chart.mlab .m-enc { font-size: 12px; fill: #262626; font-weight: bold; }
+.chart.mlab .m-small { font-size: 12px; fill: #262626; }
+.chart.mlab .m-axis { font-size: 14px; fill: #262626; }
+.chart.mlab .m-grid { stroke: #000; stroke-opacity: .12; stroke-width: 1; }
 .key { display: flex; gap: 18px; font-family: var(--mono); font-size: 14px; color: var(--muted); margin: 0 0 6px; }
 .key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
 .key .k-pooled { border: 1.6px solid var(--muted); }
@@ -151,7 +158,7 @@ footer { padding: 36px 0 60px; font-family: var(--mono); font-size: 14px; color:
 
   <dl class="story">
     <dt>What I built and why</dt>
-    <dd>A one-minute daily check-in. It records a spoken answer to a rotating question, measures pauses, speaking pace and filler words from the audio, and reports the last week against my own usual range in a plain sentence instead of a risk score. A second part reads speaker diarization from a group conversation and draws who spoke when, who cut in, and where the group went quiet. I built it because the dementia models from my research compare a person with other people, and they break when the speaker, language or microphone changes. Comparing someone only with themselves keeps all of that constant.</dd>
+    <dd>After working on my dementia classifier project, I was curious how a person's speech compares with their own, so I built a daily check-in tool. It records a one-minute spoken answer to a rotating daily question and measures pace, pauses and how much of the minute I spend talking. It then compares the results with my own usual range instead of giving a risk score. The second part of the project uses speaker diarization on a group conversation to show who spoke when, who cut others off the most, and when the group went quiet.</dd>
 
     <dt>Problems</dt>
     <dd>The syllable counter said I spoke about 2.2 syllables a second, but the transcript implied closer to 3.5. I hand-counted 15 seconds of one recording: <span class="n">58</span> syllables, and the tool had found <span class="n">36</span>. The cause was a smoothing step that merged neighboring syllables. I removed it, re-measured every day from the saved audio, and the error on fluent speech dropped from <span class="n">38%</span> to <span class="n">9%</span>. I then checked repeatability with back-to-back takes and sensitivity with deliberately slowed speech.</dd>
@@ -190,72 +197,125 @@ footer { padding: 36px 0 60px; font-family: var(--mono); font-size: 14px; color:
   <p class="meta">IEEE MIT Undergraduate Research Technology Conference (URTC) 2026 · co-first author with Michelle Pan<br>UCLA SPAPL · frozen XLS-R and W2v-BERT 2.0 encoders, PyTorch</p>
 
   <dl class="story">
-    <dt>What I built and why</dt>
-    <dd>A leave-one-corpus-out benchmark on <span class="n">668</span> participants in English, Mandarin, Greek and Spanish. Each held-out language is scored by a pooled classifier, one expert per source corpus, and three ways of routing between the experts, across 2 encoders, 4 targets and 5 seeds, with paired bootstrap tests. I wanted to know whether a detector trained on three languages could work on a fourth it had never heard, and whether knowing which corpus a recording came from would help pick the right expert.</dd>
+    <dt>What we built and why</dt>
+    <dd>A leave-one-corpus-out benchmark on <span class="n">668</span> participants in English, Mandarin, Greek and Spanish. Each held-out language is scored by a pooled classifier, one expert per source corpus, and three ways of routing between the experts, across 2 encoders, 4 targets and 5 seeds, with paired bootstrap tests. We wanted to know whether a detector trained on three languages could work on a fourth it had never heard, and whether knowing which corpus a recording came from would help pick the right expert.</dd>
 
     <dt>Problems</dt>
-    <dd>Early models scored about <span class="n">99%</span> within a corpus and near chance across corpora. Instead of reporting the high number, I treated it as a sign the models were learning recording conditions, rebuilt participant-disjoint splits after auditing duplicate audio and speaker leakage, and tightened the evaluation.</dd>
+    <dd>Early models scored about <span class="n">99%</span> within a corpus and near chance across corpora. Instead of reporting the high number, we treated it as a sign the models were learning recording conditions, rebuilt participant-disjoint splits after auditing duplicate audio and speaker leakage, and tightened the evaluation.</dd>
 
     <dt>Results</dt>
     <dd class="result">The encoders identify the source corpus <span class="n">98%</span> of the time, yet routing by that identity picked the best expert in only <span class="n">30%</span> of cases, close to the <span class="n">33%</span> of guessing. The experts themselves were useful: on Greek, the best one reached <span class="n">0.671</span> AUROC against <span class="n">0.441</span> for pooled training. The bottleneck is choosing the expert, not the expertise.</dd>
 
-    <dt>What I'd do next</dt>
-    <dd>Teach the router which expert transfers using only the training languages: hold each one out in turn as a stand-in target, and learn from how well the other experts did on it. I'd also add datasets with several corpora per language, so the effect of language can be separated from the effect of recording conditions.</dd>
+    <dt>What we'd do next</dt>
+    <dd>Teach the router which expert transfers using only the training languages: hold each one out in turn as a stand-in target, and learn from how well the other experts did on it. We'd also add datasets with several corpora per language, so the effect of language can be separated from the effect of recording conditions.</dd>
   </dl>
 
   <figure>
     <div class="frame">
-      <div class="key"><span><i class="k-pooled"></i>pooled training</span><span><i class="k-best"></i>best single expert, in hindsight</span></div>
-<svg viewBox="0 0 640 336" role="img" aria-labelledby="auc-title auc-desc" class="chart">
+<svg viewBox="0 0 660 388" role="img" aria-labelledby="auc-title auc-desc" class="chart mlab">
 <title id="auc-title">Pooled training versus the best single-source expert</title>
 <desc id="auc-desc">AUROC on each held-out language for two encoders. The best expert beats pooled training on every target, by up to 0.230 on Greek with XLS-R, but no deployable router found it reliably.</desc>
-<line x1="190.0" y1="32" x2="190.0" y2="280" class="grid"/>
-<text x="190.0" y="298" class="tick" text-anchor="middle">0.3</text>
-<line x1="295.0" y1="32" x2="295.0" y2="280" class="grid"/>
-<text x="295.0" y="298" class="tick" text-anchor="middle">0.4</text>
-<line x1="400.0" y1="32" x2="400.0" y2="280" class="chance"/>
-<text x="400.0" y="298" class="tick" text-anchor="middle">0.5</text>
-<line x1="505.0" y1="32" x2="505.0" y2="280" class="grid"/>
-<text x="505.0" y="298" class="tick" text-anchor="middle">0.6</text>
-<line x1="610.0" y1="32" x2="610.0" y2="280" class="grid"/>
-<text x="610.0" y="298" class="tick" text-anchor="middle">0.7</text>
-<text x="405.0" y="28" class="note">chance</text>
-<text x="400" y="320" class="axis" text-anchor="middle">AUROC on the unseen language</text>
-<text x="0" y="56" class="enc">XLS-R</text>
-<text x="176" y="56" class="lab" text-anchor="end">English</text>
-<line x1="469.3" y1="52" x2="485.1" y2="52" class="gap"/>
-<circle cx="469.3" cy="52" r="5" class="pooled"/>
-<circle cx="485.1" cy="52" r="5" class="best"/>
-<text x="176" y="86" class="lab" text-anchor="end">Mandarin</text>
-<line x1="358.0" y1="82" x2="428.4" y2="82" class="gap"/>
-<circle cx="358.0" cy="82" r="5" class="pooled"/>
-<circle cx="428.4" cy="82" r="5" class="best"/>
-<text x="176" y="116" class="lab" text-anchor="end">Spanish</text>
-<line x1="471.4" y1="112" x2="552.2" y2="112" class="gap"/>
-<circle cx="471.4" cy="112" r="5" class="pooled"/>
-<circle cx="552.2" cy="112" r="5" class="best"/>
-<text x="176" y="146" class="lab" text-anchor="end">Greek</text>
-<line x1="338.1" y1="142" x2="579.6" y2="142" class="gap"/>
-<circle cx="338.1" cy="142" r="5" class="pooled"/>
-<circle cx="579.6" cy="142" r="5" class="best"/>
-<text x="589.6" y="146" class="val">+0.230</text>
-<text x="0" y="176" class="enc">W2v-BERT 2.0</text>
-<text x="176" y="176" class="lab" text-anchor="end">English</text>
-<line x1="438.9" y1="172" x2="441.0" y2="172" class="gap"/>
-<circle cx="438.9" cy="172" r="5" class="pooled"/>
-<circle cx="441.0" cy="172" r="5" class="best"/>
-<text x="176" y="206" class="lab" text-anchor="end">Mandarin</text>
-<line x1="421.0" y1="202" x2="486.1" y2="202" class="gap"/>
-<circle cx="421.0" cy="202" r="5" class="pooled"/>
-<circle cx="486.1" cy="202" r="5" class="best"/>
-<text x="176" y="236" class="lab" text-anchor="end">Spanish</text>
-<line x1="382.1" y1="232" x2="469.3" y2="232" class="gap"/>
-<circle cx="382.1" cy="232" r="5" class="pooled"/>
-<circle cx="469.3" cy="232" r="5" class="best"/>
-<text x="176" y="266" class="lab" text-anchor="end">Greek</text>
-<line x1="314.9" y1="262" x2="453.6" y2="262" class="gap"/>
-<circle cx="314.9" cy="262" r="5" class="pooled"/>
-<circle cx="453.6" cy="262" r="5" class="best"/>
+<rect x="0" y="0" width="660" height="388" fill="#fff"/>
+<text x="410" y="22" class="m-title" text-anchor="middle">Pooled training vs. best single expert</text>
+<rect x="245.0" y="36" width="330" height="26" fill="#fff" stroke="#262626" stroke-width="0.75"/>
+<circle cx="261.0" cy="49" r="4.5" fill="#fff" stroke="#0072BD" stroke-width="1.5"/>
+<text x="271.0" y="53" class="m-lab">Pooled training</text>
+<circle cx="393.0" cy="49" r="4.5" fill="#D95319" stroke="#D95319" stroke-width="1.5"/>
+<text x="403.0" y="53" class="m-lab">Best expert (in hindsight)</text>
+<rect x="190" y="84" width="440" height="246" fill="#fff"/>
+<line x1="245.0" y1="84" x2="245.0" y2="330" class="m-grid"/>
+<line x1="300.0" y1="84" x2="300.0" y2="330" class="m-grid"/>
+<line x1="355.0" y1="84" x2="355.0" y2="330" class="m-grid"/>
+<line x1="410.0" y1="84" x2="410.0" y2="330" class="m-grid"/>
+<line x1="465.0" y1="84" x2="465.0" y2="330" class="m-grid"/>
+<line x1="520.0" y1="84" x2="520.0" y2="330" class="m-grid"/>
+<line x1="575.0" y1="84" x2="575.0" y2="330" class="m-grid"/>
+<line x1="190" y1="102" x2="630" y2="102" class="m-grid"/>
+<line x1="190" y1="132" x2="630" y2="132" class="m-grid"/>
+<line x1="190" y1="162" x2="630" y2="162" class="m-grid"/>
+<line x1="190" y1="192" x2="630" y2="192" class="m-grid"/>
+<line x1="190" y1="222" x2="630" y2="222" class="m-grid"/>
+<line x1="190" y1="252" x2="630" y2="252" class="m-grid"/>
+<line x1="190" y1="282" x2="630" y2="282" class="m-grid"/>
+<line x1="190" y1="312" x2="630" y2="312" class="m-grid"/>
+<line x1="410.0" y1="84" x2="410.0" y2="330" stroke="black" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="415.0" y="96" class="m-small">chance</text>
+<text x="8" y="106" class="m-enc">XLS-R</text>
+<text x="182" y="106" class="m-lab" text-anchor="end">English</text>
+<line x1="482.6" y1="102" x2="499.1" y2="102" stroke="#808080" stroke-width="1.5"/>
+<circle cx="482.6" cy="102" r="4.5" fill="#fff" stroke="#0072BD" stroke-width="1.5"/>
+<circle cx="499.1" cy="102" r="4.5" fill="#D95319" stroke="#D95319" stroke-width="1.5"/>
+<text x="182" y="136" class="m-lab" text-anchor="end">Mandarin</text>
+<line x1="366.0" y1="132" x2="439.7" y2="132" stroke="#808080" stroke-width="1.5"/>
+<circle cx="366.0" cy="132" r="4.5" fill="#fff" stroke="#0072BD" stroke-width="1.5"/>
+<circle cx="439.7" cy="132" r="4.5" fill="#D95319" stroke="#D95319" stroke-width="1.5"/>
+<text x="182" y="166" class="m-lab" text-anchor="end">Spanish</text>
+<line x1="484.8" y1="162" x2="569.5" y2="162" stroke="#808080" stroke-width="1.5"/>
+<circle cx="484.8" cy="162" r="4.5" fill="#fff" stroke="#0072BD" stroke-width="1.5"/>
+<circle cx="569.5" cy="162" r="4.5" fill="#D95319" stroke="#D95319" stroke-width="1.5"/>
+<text x="182" y="196" class="m-lab" text-anchor="end">Greek</text>
+<line x1="345.1" y1="192" x2="598.1" y2="192" stroke="#808080" stroke-width="1.5"/>
+<circle cx="345.1" cy="192" r="4.5" fill="#fff" stroke="#0072BD" stroke-width="1.5"/>
+<circle cx="598.1" cy="192" r="4.5" fill="#D95319" stroke="#D95319" stroke-width="1.5"/>
+<text x="471.6" y="186" class="m-small" text-anchor="middle">+0.230</text>
+<text x="8" y="226" class="m-enc">W2v-BERT 2.0</text>
+<text x="182" y="226" class="m-lab" text-anchor="end">English</text>
+<line x1="450.7" y1="222" x2="452.9" y2="222" stroke="#808080" stroke-width="1.5"/>
+<circle cx="450.7" cy="222" r="4.5" fill="#fff" stroke="#0072BD" stroke-width="1.5"/>
+<circle cx="452.9" cy="222" r="4.5" fill="#D95319" stroke="#D95319" stroke-width="1.5"/>
+<text x="182" y="256" class="m-lab" text-anchor="end">Mandarin</text>
+<line x1="432.0" y1="252" x2="500.2" y2="252" stroke="#808080" stroke-width="1.5"/>
+<circle cx="432.0" cy="252" r="4.5" fill="#fff" stroke="#0072BD" stroke-width="1.5"/>
+<circle cx="500.2" cy="252" r="4.5" fill="#D95319" stroke="#D95319" stroke-width="1.5"/>
+<text x="182" y="286" class="m-lab" text-anchor="end">Spanish</text>
+<line x1="391.3" y1="282" x2="482.6" y2="282" stroke="#808080" stroke-width="1.5"/>
+<circle cx="391.3" cy="282" r="4.5" fill="#fff" stroke="#0072BD" stroke-width="1.5"/>
+<circle cx="482.6" cy="282" r="4.5" fill="#D95319" stroke="#D95319" stroke-width="1.5"/>
+<text x="182" y="316" class="m-lab" text-anchor="end">Greek</text>
+<line x1="320.9" y1="312" x2="466.1" y2="312" stroke="#808080" stroke-width="1.5"/>
+<circle cx="320.9" cy="312" r="4.5" fill="#fff" stroke="#0072BD" stroke-width="1.5"/>
+<circle cx="466.1" cy="312" r="4.5" fill="#D95319" stroke="#D95319" stroke-width="1.5"/>
+<rect x="190" y="84" width="440" height="246" fill="none" stroke="#262626" stroke-width="1"/>
+<line x1="190.0" y1="330" x2="190.0" y2="325" stroke="#262626" stroke-width="1"/>
+<line x1="190.0" y1="84" x2="190.0" y2="89" stroke="#262626" stroke-width="1"/>
+<text x="190.0" y="347" class="m-lab" text-anchor="middle">0.3</text>
+<line x1="245.0" y1="330" x2="245.0" y2="325" stroke="#262626" stroke-width="1"/>
+<line x1="245.0" y1="84" x2="245.0" y2="89" stroke="#262626" stroke-width="1"/>
+<line x1="300.0" y1="330" x2="300.0" y2="325" stroke="#262626" stroke-width="1"/>
+<line x1="300.0" y1="84" x2="300.0" y2="89" stroke="#262626" stroke-width="1"/>
+<text x="300.0" y="347" class="m-lab" text-anchor="middle">0.4</text>
+<line x1="355.0" y1="330" x2="355.0" y2="325" stroke="#262626" stroke-width="1"/>
+<line x1="355.0" y1="84" x2="355.0" y2="89" stroke="#262626" stroke-width="1"/>
+<line x1="410.0" y1="330" x2="410.0" y2="325" stroke="#262626" stroke-width="1"/>
+<line x1="410.0" y1="84" x2="410.0" y2="89" stroke="#262626" stroke-width="1"/>
+<text x="410.0" y="347" class="m-lab" text-anchor="middle">0.5</text>
+<line x1="465.0" y1="330" x2="465.0" y2="325" stroke="#262626" stroke-width="1"/>
+<line x1="465.0" y1="84" x2="465.0" y2="89" stroke="#262626" stroke-width="1"/>
+<line x1="520.0" y1="330" x2="520.0" y2="325" stroke="#262626" stroke-width="1"/>
+<line x1="520.0" y1="84" x2="520.0" y2="89" stroke="#262626" stroke-width="1"/>
+<text x="520.0" y="347" class="m-lab" text-anchor="middle">0.6</text>
+<line x1="575.0" y1="330" x2="575.0" y2="325" stroke="#262626" stroke-width="1"/>
+<line x1="575.0" y1="84" x2="575.0" y2="89" stroke="#262626" stroke-width="1"/>
+<line x1="630.0" y1="330" x2="630.0" y2="325" stroke="#262626" stroke-width="1"/>
+<line x1="630.0" y1="84" x2="630.0" y2="89" stroke="#262626" stroke-width="1"/>
+<text x="630.0" y="347" class="m-lab" text-anchor="middle">0.7</text>
+<line x1="190" y1="102" x2="195" y2="102" stroke="#262626" stroke-width="1"/>
+<line x1="630" y1="102" x2="625" y2="102" stroke="#262626" stroke-width="1"/>
+<line x1="190" y1="132" x2="195" y2="132" stroke="#262626" stroke-width="1"/>
+<line x1="630" y1="132" x2="625" y2="132" stroke="#262626" stroke-width="1"/>
+<line x1="190" y1="162" x2="195" y2="162" stroke="#262626" stroke-width="1"/>
+<line x1="630" y1="162" x2="625" y2="162" stroke="#262626" stroke-width="1"/>
+<line x1="190" y1="192" x2="195" y2="192" stroke="#262626" stroke-width="1"/>
+<line x1="630" y1="192" x2="625" y2="192" stroke="#262626" stroke-width="1"/>
+<line x1="190" y1="222" x2="195" y2="222" stroke="#262626" stroke-width="1"/>
+<line x1="630" y1="222" x2="625" y2="222" stroke="#262626" stroke-width="1"/>
+<line x1="190" y1="252" x2="195" y2="252" stroke="#262626" stroke-width="1"/>
+<line x1="630" y1="252" x2="625" y2="252" stroke="#262626" stroke-width="1"/>
+<line x1="190" y1="282" x2="195" y2="282" stroke="#262626" stroke-width="1"/>
+<line x1="630" y1="282" x2="625" y2="282" stroke="#262626" stroke-width="1"/>
+<line x1="190" y1="312" x2="195" y2="312" stroke="#262626" stroke-width="1"/>
+<line x1="630" y1="312" x2="625" y2="312" stroke="#262626" stroke-width="1"/>
+<text x="410" y="372" class="m-axis" text-anchor="middle">AUROC on the unseen language</text>
 </svg>
     </div>
     <figcaption>AUROC on each unseen language. The best expert, chosen with the answers in hand, beats pooled training on every target, but no router we tested could find it in advance.</figcaption>
