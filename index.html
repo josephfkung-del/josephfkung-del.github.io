@@ -159,7 +159,7 @@ footer { padding: 36px 0 60px; font-family: var(--mono); font-size: 14px; color:
 
   <dl class="story">
     <dt>What I built and why</dt>
-    <dd>A spectrum analyzer on a Basys 3 board: a MAX9814 microphone read by the FPGA's on-chip ADC, a 32-point radix-2 FFT written in SystemVerilog, and a 640 × 480 VGA display redrawn 60 times a second, with the peak frequency on the 7-segment display. I wanted to see how much of an audio analyzer could run in pure hardware, from the microphone to the screen, with no processor in the loop.</dd>
+    <dd>As a violinist, I wanted to see how much of an audio analyzer could run in pure hardware, with no processor in the loop. I built a spectrum analyzer on a Basys 3 FPGA board. It reads a MAX9814 microphone through the board's built-in ADC, runs a 32-point radix-2 FFT I wrote in SystemVerilog and checked with testbenches, and redraws the spectrum on a 640 × 480 VGA display 60 times a second. The 7-segment display shows the loudest frequency, which made it feel like the start of a tuner.</dd>
 
     <dt>Problems</dt>
     <dd>The first build missed 100 MHz timing by <span class="n">1.3 ns</span>. The magnitude step did a 32-to-1 read, two absolute values, a compare and an add in a single clock cycle. I split it into a 4-stage pipeline and added a stage to the butterfly and the renderer, which gave <span class="n">+0.557 ns</span> of slack with identical output.</dd>
