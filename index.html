@@ -98,6 +98,7 @@ ol.chain li b { display: block; font-weight: 700; }
 ol.chain li small { font-family: var(--mono); font-size: 13.5px; font-style: italic; color: var(--muted); }
 ol.chain li:not(:last-child)::after { content: "\2192"; position: absolute; right: -12px; top: 50%; transform: translate(50%, -50%); color: var(--muted); font-size: 14px; }
 ol.chain li.core { border-color: var(--accent); }
+.frame-label { font-family: var(--mono); font-size: 13.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
 
 section.next { padding: 56px 0 24px; }
 section.next h2 { font-size: 24px; margin: 0 0 10px; font-weight: 700; }
@@ -176,6 +177,7 @@ footer { padding: 36px 0 60px; font-family: var(--mono); font-size: 14px; color:
 
   <figure>
     <div class="frame">
+      <p class="frame-label">Pipeline</p>
       <ol class="chain" aria-label="Signal chain">
         <li><b>Microphone</b><small>MAX9814</small></li>
         <li><b>On-chip ADC</b><small>961.5 kSPS</small></li>
