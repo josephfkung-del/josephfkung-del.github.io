@@ -176,18 +176,7 @@ footer { padding: 36px 0 60px; font-family: var(--mono); font-size: 14px; color:
   </dl>
 
   <figure>
-    <div class="frame">
-      <p class="frame-label">Pipeline</p>
-      <ol class="chain" aria-label="Signal chain">
-        <li><b>Microphone</b><small>MAX9814</small></li>
-        <li><b>On-chip ADC</b><small>961.5 kSPS</small></li>
-        <li><b>CIC and FIR decimation</b><small>down to 7.5 kHz</small></li>
-        <li><b>DC blocker and gain</b><small>32-sample ring buffer</small></li>
-        <li><b>Hann window</b><small>optional</small></li>
-        <li class="core"><b>32-point FFT</b><small>103 cycles, Q1.15</small></li>
-        <li><b>Magnitude</b><small>shifts and adds only</small></li>
-        <li><b>VGA display</b><small>640 × 480 at 60 fps</small></li>
-      </ol>
+    <div class="frame"><img src="img/pipeline.png" alt="Signal pipeline: microphone (MAX9814), on-chip ADC (961.5 kSPS), CIC and FIR decimation down to 7.5 kHz, DC blocker and gain with a 32-sample ring buffer, Hann window that smooths the frame edges, 32-point FFT (103 cycles, Q1.15), magnitude using shifts and adds only, and VGA display (640 × 480 at 60 fps)." width="2520" height="643" loading="lazy">
     </div>
     <figcaption>The whole chain runs on one 100 MHz clock.</figcaption>
   </figure>
