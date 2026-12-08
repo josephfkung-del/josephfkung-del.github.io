@@ -171,7 +171,7 @@ footer { padding: 36px 0 60px; font-family: var(--mono); font-size: 14px; color:
     <dd class="result">Each transform takes <span class="n">103</span> clock cycles (<span class="n">1.03 µs</span>). The core matches the Python model bit for bit on 19 test vectors, reaches 70 to 75 dB SNR against floating point, and put phone tones from A4 to A7 in the right frequency bins on the board.</dd>
 
     <dt>What I'd do next</dt>
-    <dd>Interpolate the peak between bins and show the note name, which would turn it into a tuner, and move to a 128- or 256-point FFT in block RAM so neighboring notes land in different bins.</dd>
+    <dd>I’d interpolate the peak between bins and show the note name, which would turn it into a tuner. I’d also move it to a 128- or 256-point FFT in block RAM so neighboring notes land in different bins.</dd>
   </dl>
 
   <figure>
