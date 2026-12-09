@@ -203,7 +203,7 @@ footer { padding: 36px 0 60px; font-family: var(--mono); font-size: 14px; color:
     <dd class="result">The encoders identify the source corpus <span class="n">98%</span> of the time, yet routing by that identity picked the best expert in only <span class="n">30%</span> of cases, close to the <span class="n">33%</span> of guessing. The experts themselves were useful: on Greek, the best one reached <span class="n">0.671</span> AUROC against <span class="n">0.441</span> for pooled training. The bottleneck is choosing the expert, not the expertise.</dd>
 
     <dt>What we'd do next</dt>
-    <dd>Teach the router which expert transfers using only the training languages: hold each one out in turn as a stand-in target, and learn from how well the other experts did on it. We'd also add datasets with several corpora per language, so the effect of language can be separated from the effect of recording conditions.</dd>
+    <dd>We'd teach the router which expert transfers using only the training languages. We'd hold each one out in turn as a stand-in target and learn from how well the other experts did on it. We'd also add datasets with several corpora per language, so the effect of language can be separated from the effect of recording conditions.</dd>
   </dl>
 
   <figure>
