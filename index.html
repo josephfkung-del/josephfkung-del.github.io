@@ -241,7 +241,7 @@ footer { padding: 36px 0 60px; font-family: var(--mono); font-size: 14px; color:
     <dd>In one of my check-ins, the syllable counter said I spoke about 2.2 syllables a second, but the transcript suggested it was closer to 3.5. To investigate the discrepancy, I hand-counted 15 seconds of that recording. There were <span class="n">58</span> syllables, and the tool had found <span class="n">36</span>. The cause was a smoothing step that merged neighboring syllables. I removed it and re-measured every past check-in from the saved audio files. As a result, the error on fluent speech dropped from <span class="n">38%</span> to <span class="n">9%</span>. I then checked for repeatability with consecutive takes and sensitivity with deliberately slowed speech.</dd>
 
     <dt>Results</dt>
-    <dd class="result">Over the course of 20 check-ins, the tool caught a real change in me. My words per minute rose from <span class="n">117</span> to <span class="n">152</span>, an ordinary rate for anyone, so a model built on other people would have seen nothing. Against my own baseline, the pace rose <span class="n">24%</span> while articulation stayed flat. I was pausing less during the recordings, not talking faster.</dd>
+    <dd class="result">Over the course of 17 check-ins, the tool showed a change in the way I spoke. My words per minute rose from <span class="n">117</span> to <span class="n">152</span>, which is a normal rate for anyone, so a model built on other people would have seen nothing. Against my own baseline, my speaking pace rose <span class="n">23%</span> while articulation stayed flat. I was pausing less during the recordings.</dd>
 
     <dt>What I'd do next</dt>
     <dd>I’d test it with more people and over longer periods, and add a warm-up week before recording the baseline so a practice effect isn't counted as change. I'd also add pitch and voice-quality measures, and check the conversation portrait against two minutes of hand-labeled audio to measure how often the diarizer gets the speaker wrong.</dd>
@@ -249,7 +249,7 @@ footer { padding: 36px 0 60px; font-family: var(--mono); font-size: 14px; color:
 
   <figure>
     <div class="frame"><img src="img/trend-pace.png" alt="Speaking pace for each check-in from late October to early December. The blue band is the usual range from the first ten check-ins; most points in the last week sit above it." width="1408" height="422" loading="lazy"></div>
-    <figcaption>Speaking pace per check-in. The blue band is my usual range from the first 10 days, grey marks the last 7 days, and orange circles are check-ins outside that range.</figcaption>
+    <figcaption>Speaking pace per check-in. The blue band is my usual range from the first 10 check-ins, grey marks the last 7 check-ins, and orange circles are check-ins outside that range.</figcaption>
   </figure>
 
   <figure>
